@@ -162,11 +162,6 @@ public class TeleOpDrive extends LinearOpMode {
 
 
        
-        //boolean isToggled = false;
-        //boolean lastButtonState = false;
-
-
-
 
         waitForStart();// when button start is pressed
 
@@ -186,14 +181,7 @@ public class TeleOpDrive extends LinearOpMode {
             double yr1 = Math.abs(gamepad1.right_stick_y) > 0.05 ? gamepad1.right_stick_y : 0;
 
 
-
-
-
-
 //--- TURBO AND TURTLE LOGIC --- -------------------------------------------------------------------------
-
-
-
 
 
             //if (gamepad1.b && gamepad1.a) {
@@ -217,59 +205,37 @@ public class TeleOpDrive extends LinearOpMode {
 //--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
 
 
-
-
-
             double intakePower = gamepad1.right_trigger;
             double outtakePower = gamepad1.left_trigger;
 
 
 
-
-
             if (gamepad1.right_trigger_pressed) {
-                intakeMotor.setPower(1); //makes the motor suck items
+                intakeMotor.setPower(1); //makes the motor suck items 1
             } else if (gamepad1.left_trigger_pressed) {
-                intakeMotor.setPower(-1); //Makes the motor spit items
+                intakeMotor.setPower(-1); //Makes the motor spit items -1
             } else if (gamepad1.left_stick_button) {
-                intakeMotor.setPower(1); //Makes the motor suck items
+                intakeMotor.setPower(1); //Makes the motor suck items 1
             } else {
                 intakeMotor.setPower(0.0); //Stops the motor if neither trigger is held
             }
 
 
 
-
-
 //--- Wheel smth LOGIC ----------------------------------------------------------------------------------
-            double wheelForward = gamepad2.right_trigger;
-            double wheelBackward = gamepad2.left_trigger;
+            double wheelForward = gamepad1.right_trigger;
+            double wheelBackward = gamepad1.left_trigger;
 
 
-
-            if (gamepad2.right_trigger_pressed) {
-                flywheelMotor.setPower(.5); //makes the wheel go forward
-            } else if (gamepad2.right_trigger) {
-                flywheelMotor.setPower(.5); //makes the wheel go forward
-            } else if (gamepad2.left_trigger_pressed) {
-                flywheelMotor.setPower(-.5); //Makes the wheel go backwards
-            } else if (gamepad2.left_stick_button) {
-                flywheelMotor.setPower(0.5); //Makes the wheel go forward
-            }
-
-            if (wheelForward > .2) {
-                flywheelMotor.setPower(1); //makes the wheel go forward
-            } else if (wheelForward > .2) {
-                flywheelMotor.setPower(1); //makes the wheel go forward
-            } else if (gamepad2.left_trigger_pressed) {
-                flywheelMotor.setPower(-1); //Makes the wheel go backwards
-            } else if (gamepad2.left_stick_button) {
-                flywheelMotor.setPower(1); //Makes the wheel go forward
+            if (gamepad1.right_trigger) {
+               flywheelMotor.setPower(0.5); //makes the motor suck items
+            } else if (gamepad1.left_trigger) {
+                flywheelMotor.setPower(0.5); //Makes the motor spit items
+            } else if (gamepad1.left_stick_button) {
+                flywheelMotor.setPower(-0.5); //Makes the motor suck items
             } else {
-                flywheelMotor.setPower(0.0); //Stops the wheel if neither trigger is held
+                flywheelMotor.setPower(0.0); //Stops the motor if neither trigger is held
             }
-
-
 
 
 
@@ -307,8 +273,10 @@ public class TeleOpDrive extends LinearOpMode {
             telemetry.addData("Joystick RX (Rotate)", yr1);
             telemetry.addData("Intake",intakePower );
             telemetry.addData("outtake", outtakePower );
-            telemetry.addData("flyWheel",wheelForward );
+            telemetry.addData("flyWheel",flywheelMotor.getPower());
             telemetry.addData("Front Left Power", frontLeft.getPower());
+            telemetry.addData("flyWheel trigger",gamepad1.right_trigger);
+
            
             telemetry.update();
         }
