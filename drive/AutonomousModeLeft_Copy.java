@@ -1,134 +1,56 @@
-package org.firstinspires.ftc.teamcode.drive;
-
-
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+package org.firstinspires.ftc.teamcode;
+import static com.pedropathing.api.Paths.*;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.*;
+import static com.pedropathing.ivy.pedro.PedroCommands.*;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
-import com.qualcomm.robotcore.hardware.Blinker;
-import com.qualcomm.robotcore.hardware.HardwareDevice;
-import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-
-
-import com.qualcomm.robotcore.hardware.IMU;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AngularVelocity;
-import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
-
-
-import java.lang.Math;
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-
-@TeleOp
-
-
-public class AutonomousModeLeft_Copy extends LinearOpMode {
-    private Blinker control_Hub;
-    private Blinker expansion_Hub_2;
-    private DcMotor backLeft;
-    private DcMotor backRight;
-    private DcMotor frontLeft;
-    private DcMotor frontRight;
-    private Servo servoRight;
-    private Servo servoLeft;
-    //private DcMotor leftShoulder;
-    //private DcMotor rightShoulder;
-    //private DcMotor elbow;
-   
-    private ElapsedTime runtime = new ElapsedTime();
-   
-    public void driveInDirection(double direction, double power, double right_stick) {
-        double x = power * Math.sin(direction);
-        double y = power * Math.cos(direction);
-       
-        double fl = y + x - right_stick;
-        double fr = y - x + right_stick;
-        double bl = y - x - right_stick;
-        double br = y + x + right_stick;
-
-
-        double max = Math.max(1.0,
-            Math.max(Math.abs(fl),
-            Math.max(Math.abs(fr),
-            Math.max(Math.abs(bl), Math.abs(br)))));
-
-
-        frontLeft.setPower(fl / max);
-        frontRight.setPower(fr / max);
-        backLeft.setPower(bl / max);
-        backRight.setPower(br / max);
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import org.firstinspires.ftc.teamcode.pedro.Constants;   // your Pedro Pathing 3 Constants (change the package if yours is elsewhere)
+/** Red alliance AUTO for Team 28818, drawn in the BIOBUZZ simulator with "Draw a path" (Pedro Pathing 3 + Ivy). */
+@Autonomous(name = "Drawn Auto – Red", group = "BIOBUZZ")
+public class DrawnAuto extends OpMode {
+    private Follower follower;
+    @Override public void init() {
+        Scheduler.reset();
+        follower = Constants.create(hardwareMap);
+        follower.setPose(drawn0);
+        follower.update();
     }
-   
-    public void runOpMode() {
-        control_Hub = hardwareMap.get(Blinker.class, "Control Hub");
-        expansion_Hub_2 = hardwareMap.get(Blinker.class, "Expansion Hub 2");
-        backLeft = hardwareMap.get(DcMotor.class, "backLeft");
-        backRight = hardwareMap.get(DcMotor.class, "backRight");
-        frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
-        frontRight = hardwareMap.get(DcMotor.class, "frontRight");
-        servoRight = hardwareMap.get(Servo.class, "servoRight");
-        servoLeft = hardwareMap.get(Servo.class, "servoLeft");
-        //leftShoulder = hardwareMap.get(DcMotor.class, "left shoulder");
-        //rightShoulder = hardwareMap.get(DcMotor.class, "right shoulder");
-        //elbow = hardwareMap.get(DcMotor.class, "elbow");
-       
-        waitForStart();
-       
-        double timer;
-       
-        double forward = 0;
-        double right = Math.PI/2; 
-        double left = Math.PI/-2; 
-        double backward = Math.PI;
-       
-        double delayedRun = runtime.seconds();
-       
-        while (opModeIsActive()) {
-
-
-            if (gamepad1.a) {
-                servoLeft.setPosition(0.0);
-                servoRight.setPosition(.2);
-            }
-           
-            double timeInSeconds = runtime.seconds() - delayedRun;
-           
-            if(timeInSeconds <= 0.5) {
-                driveInDirection(forward, 0.2, 0);
-                telemetry.addData("Phase", 1);
-            } else if (timeInSeconds <= 2) {
-                driveInDirection(left, 0.6, 0);
-                telemetry.addData("Phase", 2);
-            } else if (timeInSeconds <= 3) {
-                driveInDirection(backward, 0.2, 0);
-                telemetry.addData("Phase", 3);
-            } else {
-                driveInDirection(0, 0, 0);
-                telemetry.addData("Phase", 4);
-            }
-           
-            telemetry.addData("Time", runtime.seconds());
-           
-            telemetry.update();
-        }
-   
+    @Override public void start() {
+        schedule(drawnPath());
     }
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
+    @Override public void loop() {
+        follower.update();
+        Scheduler.execute();
+        Pose p = follower.pose();
+        telemetry.addData("Pose", "x %.1f  y %.1f  heading %.0f", p.x(), p.y(), Math.toDegrees(p.heading()));
+        telemetry.update();
+    }
+    // >>> BIOBUZZ drawn path – made with "Draw a path" in the BIOBUZZ simulator. Draw it again there, or change it here.
+    // Pedro coordinates in inches (0–144), headings in degrees. These are exact field spots for this alliance.
+    private final PoseFactory drawnDeg = PoseFactory.degrees();
+    private final Pose drawn0 = drawnDeg.of(61.0, 8.8, 90.0);   // start
+    private final Pose drawn1 = drawnDeg.of(48.0, 31.5, 90.0);
+    private final Pose drawn2 = drawnDeg.of(31.5, 51.5, 90.0);
+    private final Pose drawn3 = drawnDeg.of(13.5, 85.5, 90.0);
+    private final Pose drawn4 = drawnDeg.of(13.5, 107.0, 90.0);
+    private final Pose drawn1c = drawnDeg.of(63.0, 33.0, 0);   // bends the line into drawn1
+    private final Pose drawn2c = drawnDeg.of(35.5, 36.8, 0);   // bends the line into drawn2
+    private final Pose drawn3c = drawnDeg.of(27.0, 64.0, 0);   // bends the line into drawn3
+
+    /** The drawn path: each drive, then what the robot does at that point. */
+    private Command drawnPath() {
+        return sequential(
+                follow(follower, path(curve(drawn0, drawn1c, drawn1).constant(drawn0),
+                     curve(drawn1, drawn2c, drawn2).constant(drawn1),
+                     curve(drawn2, drawn3c, drawn3).constant(drawn2),
+                     line(drawn3, drawn4).tangent())));
+    }
+    // <<< BIOBUZZ drawn path
 }
