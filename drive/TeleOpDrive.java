@@ -40,14 +40,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 */
 
 
-
 //--- IMPORTING HARDWARE --- -------------------------------------------------------------------------
+
+
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode; //REMOVE THE 23!!!
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
 
 
 
@@ -69,21 +69,33 @@ public class TeleOpDrive extends LinearOpMode {
 public class TeleOpDrive extends LinearOpMode {
 
 
+
 //--- DRIVING MOTORS + MEMORY --- -------------------------------------------------------------------------
 
-    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor;// add flywheelMotor
+
+    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, flywheelMotor;// add flywheelMotor
+
+
+
 
     //boolean lastB = false;
     //boolean lastA = false;
 
+
+
 //--- DRIVING MATH FUNCTION --- -------------------------------------------------------------------------
 
+
+
+
     public void driveInDirection(double x, double y, double rx){
+
 
         double fl = y + x + rx;
         double fr = y - x + rx;
         double bl = y - x - rx;
         double br = y + x - rx;
+
 
         // Normalize so no value exceeds 1
         /*double max = Math.max(Math.abs(fl), Math.max(Math.abs(fr),
@@ -95,8 +107,16 @@ public class TeleOpDrive extends LinearOpMode {
             br /= max;
         }*/
 
+
+
+
+// Update the history before sending power so it remembers for the next loop cycle
+        //lastB = gamepad1.b;
+        //lastA = gamepad1.a;
 //--- TURTLE AND TURBO LOGIC 2.0 --- -------------------------------------------------------------------------
         //double modifier = 0.5;
+
+
 
         if (gamepad1.right_bumper) {
             double modifier = 1.0;
@@ -112,27 +132,17 @@ public class TeleOpDrive extends LinearOpMode {
             double modifier = 0.5;
         }
 
-// Update the history before sending power so it remembers for the next loop cycle
-        //lastB = gamepad1.b;
-        //lastA = gamepad1.a;
-//--- TURTLE AND TURBO LOGIC 2.0 --- -------------------------------------------------------------------------
-        double modifier = 0.5;
 
-        if (gamepad1.b) {
-            modifier = 1.0; 
-            //if (!lastB) { // If B wasn't pressed on the last frame, rumble
-                //gamepad1.rumble(150);
-            //}   
-        } else if (gamepad1.a) {
-            modifier = 0.25;
-            //if (!lastA) { // If A wasn't pressed on the last frame, rumble 
-                //gamepad1.rumble(150);
-            //}   
-        }
+
+
+
 
 // Update the history before sending power so it remembers for the next loop cycle
         //lastB = gamepad1.b;
         //lastA = gamepad1.a;
+
+
+
 
         frontLeft.setPower(fl * modifier);
         frontRight.setPower(fr * modifier);
@@ -141,11 +151,6 @@ public class TeleOpDrive extends LinearOpMode {
        
     }
 
-//========================================================================================================
-//        vvvvvvvvvvvvvvvvvvvvvvvvvvv INITIALIZE vvvvvvvvvvvvvvvvvvvvvvvvvvv
-//========================================================================================================
-        
-    }
 
 
 
@@ -164,16 +169,21 @@ public class TeleOpDrive extends LinearOpMode {
         backRight = hardwareMap.get(DcMotor.class, "backRight");
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         flywheelMotor = hardwareMap.get(DcMotor.class, "flywheelMotor");
-        //flywheelMotor = hardwareMap.get(DcMotor.class, "flywheelMotor");
+
+
 
 
 //--- CORRECTING MOTORS AND DRIVING STOP --- -------------------------------------------------------------------------
 
 
 
-//--- CORRECTING MOTORS AND DRIVING STOP --- ------------------------------------------------------------------------
+
         frontLeft.setDirection(DcMotor.Direction.REVERSE);// correcting motors that are spinning wrong direction
         backLeft.setDirection(DcMotor.Direction.REVERSE);
+
+
+
+
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);// if motors are zero, then stop moving
@@ -184,6 +194,7 @@ public class TeleOpDrive extends LinearOpMode {
         waitForStart();// when button start is pressed
 
 
+       
 
         waitForStart();// when button start is pressed
 
@@ -193,6 +204,7 @@ public class TeleOpDrive extends LinearOpMode {
 //========================================================================================================
 //        vvvvvvvvvvvvvvvvvvvvvvvvvvv MAIN LOOP vvvvvvvvvvvvvvvvvvvvvvvvvvv
 //========================================================================================================
+
 
 
 
@@ -208,8 +220,9 @@ public class TeleOpDrive extends LinearOpMode {
 
 //--- TURBO AND TURTLE LOGIC --- -------------------------------------------------------------------------
 
+
             //if (gamepad1.b && gamepad1.a) {
-                //driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0); 
+                //driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
             //} else if (gamepad1.b) {
                 driveInDirection(-xl1, yl1, yr1);
                 // if (gamepad1.justPressed(com.qualcomm.robotcore.hardware.Gamepad.Button.B)) {
@@ -226,97 +239,85 @@ public class TeleOpDrive extends LinearOpMode {
 
 //--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
 
-//--- INTAKE CONTROL LOGIC --- -------------------------------------------------------------------------
+
+//--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
+
 
             double intakePower = gamepad1.right_trigger;
             double outtakePower = gamepad1.left_trigger;
 
             if (gamepad1.right_trigger_pressed) {
-                intakeMotor.setPower(1); //makes the motor suck items
+                intakeMotor.setPower(1); //makes the motor suck items 1
             } else if (gamepad1.left_trigger_pressed) {
-                intakeMotor.setPower(-1); //Makes the motor spit items
+                intakeMotor.setPower(-1); //Makes the motor spit items -1
             } else if (gamepad1.left_stick_button) {
-                intakeMotor.setPower(1); //Makes the motor suck items
+                intakeMotor.setPower(1); //Makes the motor suck items 1
             } else {
                 intakeMotor.setPower(0.0); //Stops the motor if neither trigger is held
             }
 
 
+
 //--- Wheel smth LOGIC ----------------------------------------------------------------------------------
-            double wheelForward = gamepad2.right_trigger;
-            double wheelBackward = gamepad2.left_trigger;
+            double wheelForward = gamepad1.right_trigger;
+            double wheelBackward = gamepad1.left_trigger;
 
-            if (gamepad2.right_trigger_pressed) {
-                flywheelMotor.setPower(1); //makes the wheel go forward
-            } else if (gamepad2.left_trigger_pressed) {
-                flywheelMotor.setPower(-1); //Makes the wheel go backwards
-            } else if (gamepad2.left_stick_button) {
-                flywheelMotor.setPower(1); //Makes the wheel go forward
-            } if {
-                flywheelMotor.setPower(0.0); //Stops the wheel if neither trigger is held
-            }
 
-//--- FLY WHEEL LOGIC --- -------------------------------------------------------------------------
-            boolean currentButtonState = gamepad2.left_bumper;
-            if (currentButtonState && !lastButtonState) {
-               isToggled = !isToggled;
-            }
-            lastButtonState = currentButtonState;
-
-             //Second Game Pad with flywheel on left_trigger
-            double flywheel_Power = gamepad2.left_trigger / 2.0;
-            if (flywheel_Power > 0.1) {
-                flywheelMotor.setPower(flywheel_Power);
-            } else if (isToggled) {
-                flywheelMotor.setPower(0.5);
+            if (gamepad1.right_trigger) {
+               flywheelMotor.setPower(0.5); //makes the motor suck items
+            } else if (gamepad1.left_trigger) {
+                flywheelMotor.setPower(0.5); //Makes the motor spit items
+            } else if (gamepad1.left_stick_button) {
+                flywheelMotor.setPower(-0.5); //Makes the motor suck items
             } else {
-               flywheelMotor.setPower(0.0);
+                flywheelMotor.setPower(0.0); //Stops the motor if neither trigger is held
             }
 
-//--- TELEMETRY DATA --- -------------------------------------------------------------------------
+
+
+
+
+
 //--- FLY WHEEL LOGIC --- -------------------------------------------------------------------------
 
-            //Second Game Pad with flywheel on left_trigger
-            //double flywheel_Power = gamepad2.left_trigger;
+
+            //boolean currentButtonState = gamepad2.left_bumper;
+            //if (currentButtonState && !lastButtonState) {
+             //   isToggled = !isToggled;
+            //}
+            //lastButtonState = currentButtonState;
+
+
+
+
+            // Second Game Pad with flywheel on left_trigger
+            //double flywheel_Power = gamepad2.left_trigger / 2.0;
             //if (flywheel_Power > 0.1) {
-            //    flywheelMotor.setPower(flywheel_Power); // make sthe fly wheel run
+             //   flywheelMotor.setPower(flywheel_Power);
+            //} else if (isToggled) {
+             //   flywheelMotor.setPower(0.5);
             //} else {
-             //   flywheelMotor.setPower(0.0); //Stops the motor if neither trigger is held
+             //   flywheelMotor.setPower(0.0);
             //}
 
 
 //--- TELEMETRY DATA --- -------------------------------------------------------------------------
+
 
             telemetry.addData("Joystick Y (Forward)", yl1);
             telemetry.addData("Joystick X (Strafe)", xl1);
             telemetry.addData("Joystick RX (Rotate)", yr1);
             telemetry.addData("Intake",intakePower );
             telemetry.addData("outtake", outtakePower );
-            telemetry.addData("flyWheel",flywheel_Power );
-            //telemetry.addData("flyWheel",flywheel_Power );
-            telemetry.addData("turbo",gamepad1.b );
-            telemetry.addData("turtle",gamepad1.a );
+            telemetry.addData("flyWheel",flywheelMotor.getPower());
             telemetry.addData("Front Left Power", frontLeft.getPower());
-        
+            telemetry.addData("flyWheel trigger",gamepad1.right_trigger);
+
+           
             telemetry.update();
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
