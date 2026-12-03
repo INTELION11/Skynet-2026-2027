@@ -65,7 +65,7 @@ public class TeleOpDrive extends LinearOpMode {
 //--- DRIVING MATH FUNCTION --- -------------------------------------------------------------------------
 
 
-@TeleOp(name="TeleOp Drive", group= "Linear OpMode")
+@TeleOp(name="TeleOp Drive Test", group= "Linear OpMode")
 public class TeleOpDrive extends LinearOpMode {
 
 
@@ -118,7 +118,7 @@ public class TeleOpDrive extends LinearOpMode {
 
 
 
-        if (gamepad1.right_bumper) {
+        /*if (gamepad1.right_bumper) {
             double modifier = 1.0;
             //if (!lastB) { // If B wasn't pressed on the last frame, rumble
                 //gamepad1.rumble(150);
@@ -130,7 +130,7 @@ public class TeleOpDrive extends LinearOpMode {
             //}  
         } else {
             double modifier = 0.5;
-        }
+        }*/
 
 
 
@@ -144,10 +144,10 @@ public class TeleOpDrive extends LinearOpMode {
 
 
 
-        frontLeft.setPower(fl * modifier);
-        frontRight.setPower(fr * modifier);
-        backLeft.setPower(bl * modifier);
-        backRight.setPower(br * modifier);
+        frontLeft.setPower(fl);
+        frontRight.setPower(fr);
+        backLeft.setPower(bl);
+        backRight.setPower(br);
        
     }
 
@@ -246,6 +246,8 @@ public class TeleOpDrive extends LinearOpMode {
             double intakePower = gamepad1.right_trigger;
             double outtakePower = gamepad1.left_trigger;
 
+
+            /*if (gamepad1.right_trigger_pressed) {
             if (gamepad1.right_trigger_pressed) {
                 intakeMotor.setPower(1); //makes the motor suck items 1
             } else if (gamepad1.left_trigger_pressed) {
@@ -254,8 +256,19 @@ public class TeleOpDrive extends LinearOpMode {
                 intakeMotor.setPower(1); //Makes the motor suck items 1
             } else {
                 intakeMotor.setPower(0.0); //Stops the motor if neither trigger is held
-            }
+            }*/
 
+
+                
+/*if (gamepad2.right_bumper > 0.1) {
+    intakeMotor.setPower(1);
+} else if (gamepad2.left_bumper > 0.1) {
+    intakeMotor.setPower(-1);
+} else if (gamepad2.right_stick_button) {
+    intakeMotor.setPower(1);
+} else {
+    intakeMotor.setPower(0.0);
+}*/
 
 
 //--- Wheel smth LOGIC ----------------------------------------------------------------------------------
@@ -263,43 +276,26 @@ public class TeleOpDrive extends LinearOpMode {
             double wheelBackward = gamepad1.left_trigger;
 
 
-            if (gamepad1.right_trigger) {
+            /*if (gamepad1.right_trigger_pressed) {
                flywheelMotor.setPower(0.5); //makes the motor suck items
-            } else if (gamepad1.left_trigger) {
+            } else if (gamepad1.left_trigger_pressed) {
                 flywheelMotor.setPower(0.5); //Makes the motor spit items
             } else if (gamepad1.left_stick_button) {
                 flywheelMotor.setPower(-0.5); //Makes the motor suck items
             } else {
                 flywheelMotor.setPower(0.0); //Stops the motor if neither trigger is held
+            }*/
+
+            if (gamepad2.right_trigger > 0.1) {
+                flywheelMotor.setPower(0.5);
+            } else if (gamepad2.left_trigger > 0.1) {
+                flywheelMotor.setPower(-0.5);
+            } else if (gamepad2.left_stick_button) {
+                flywheelMotor.setPower(-0.5);
+            } else {
+                flywheelMotor.setPower(0.0);
             }
-
-
-
-
-
-
-//--- FLY WHEEL LOGIC --- -------------------------------------------------------------------------
-
-
-            //boolean currentButtonState = gamepad2.left_bumper;
-            //if (currentButtonState && !lastButtonState) {
-             //   isToggled = !isToggled;
-            //}
-            //lastButtonState = currentButtonState;
-
-
-
-
-            // Second Game Pad with flywheel on left_trigger
-            //double flywheel_Power = gamepad2.left_trigger / 2.0;
-            //if (flywheel_Power > 0.1) {
-             //   flywheelMotor.setPower(flywheel_Power);
-            //} else if (isToggled) {
-             //   flywheelMotor.setPower(0.5);
-            //} else {
-             //   flywheelMotor.setPower(0.0);
-            //}
-
+            
 
 //--- TELEMETRY DATA --- -------------------------------------------------------------------------
 
