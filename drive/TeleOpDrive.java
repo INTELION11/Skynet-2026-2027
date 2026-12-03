@@ -3,6 +3,12 @@ Copyright 2024, 2026 FIRST Tech Challenge Team 21881 and Contributors
 BioBuzz Season (2026-2027)
 
 
+
+
+
+
+
+
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 associated documentation files (the "Software"), to deal in the Software without restriction,
 including without limitation the rights to use, copy, modify, merge, publish, distribute,
@@ -10,8 +16,20 @@ sublicense, and/or sell copies of the Software, and to permit persons to whom th
 furnished to do so, subject to the following conditions:
 
 
+
+
+
+
+
+
 The above copyright notice and this permission notice shall be included in all copies or substantial
 portions of the Software.
+
+
+
+
+
+
 
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
@@ -37,6 +55,14 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 //        vvvvvvvvvvvvvvvvvvvvvvvvvvv SETUP vvvvvvvvvvvvvvvvvvvvvvvvvvv
 //========================================================================================================
 
+@TeleOp(name="TeleOp Drive", group= "Linear OpMode")
+public class TeleOpDrive extends LinearOpMode {
+
+//--- DRIVING MOTORS + MEMORY --- --------------------------------------------------------------------
+    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, flywheelMotor;// add flywheelMotor
+    //boolean lastB = false;
+    //boolean lastA = false;
+//--- DRIVING MATH FUNCTION --- -------------------------------------------------------------------------
 
 
 @TeleOp(name="TeleOp Drive Test", group= "Linear OpMode")
@@ -84,6 +110,9 @@ public class TeleOpDrive extends LinearOpMode {
 
 
 
+// Update the history before sending power so it remembers for the next loop cycle
+        //lastB = gamepad1.b;
+        //lastA = gamepad1.a;
 //--- TURTLE AND TURBO LOGIC 2.0 --- -------------------------------------------------------------------------
         //double modifier = 0.5;
 
@@ -160,6 +189,10 @@ public class TeleOpDrive extends LinearOpMode {
         backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);// if motors are zero, then stop moving
         backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        //boolean isToggled = false;
+        //boolean lastButtonState = false;
+        waitForStart();// when button start is pressed
+
 
        
 
@@ -180,6 +213,10 @@ public class TeleOpDrive extends LinearOpMode {
             double xl1 = Math.abs(gamepad1.left_stick_y) > 0.05 ? gamepad1.left_stick_y : 0;  // Strafe Left/Right
             double yr1 = Math.abs(gamepad1.right_stick_y) > 0.05 ? gamepad1.right_stick_y : 0;
 
+//--- TURBO AND TURTLE LOGIC --- -------------------------------------------------------------------------
+
+            //if (gamepad1.b && gamepad1.a) {
+                //driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
 
 //--- TURBO AND TURTLE LOGIC --- -------------------------------------------------------------------------
 
@@ -200,6 +237,7 @@ public class TeleOpDrive extends LinearOpMode {
                 //driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
             //}
 
+//--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
 
 
 //--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
@@ -210,6 +248,7 @@ public class TeleOpDrive extends LinearOpMode {
 
 
             /*if (gamepad1.right_trigger_pressed) {
+            if (gamepad1.right_trigger_pressed) {
                 intakeMotor.setPower(1); //makes the motor suck items 1
             } else if (gamepad1.left_trigger_pressed) {
                 intakeMotor.setPower(-1); //Makes the motor spit items -1
