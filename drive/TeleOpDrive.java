@@ -65,25 +65,7 @@ public class TeleOpDrive extends LinearOpMode {
 //--- DRIVING MATH FUNCTION --- -------------------------------------------------------------------------
 
 
-@TeleOp(name="TeleOp Drive Test", group= "Linear OpMode")
-public class TeleOpDrive extends LinearOpMode {
 
-
-
-//--- DRIVING MOTORS + MEMORY --- -------------------------------------------------------------------------
-
-
-    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, flywheelMotor;// add flywheelMotor
-
-
-
-
-    //boolean lastB = false;
-    //boolean lastA = false;
-
-
-
-//--- DRIVING MATH FUNCTION --- -------------------------------------------------------------------------
 
 
 
@@ -183,7 +165,6 @@ public class TeleOpDrive extends LinearOpMode {
 
 
 
-
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);// if motors are zero, then stop moving
@@ -191,8 +172,7 @@ public class TeleOpDrive extends LinearOpMode {
 
         //boolean isToggled = false;
         //boolean lastButtonState = false;
-        waitForStart();// when button start is pressed
-
+      
 
        
 
@@ -215,29 +195,44 @@ public class TeleOpDrive extends LinearOpMode {
 
 //--- TURBO AND TURTLE LOGIC --- -------------------------------------------------------------------------
 
-            //if (gamepad1.b && gamepad1.a) {
-                //driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
-
-//--- TURBO AND TURTLE LOGIC --- -------------------------------------------------------------------------
-
-
-            //if (gamepad1.b && gamepad1.a) {
-                //driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
-            //} else if (gamepad1.b) {
+            String modes =  "Normal";
+            if (gamepad1.b && gamepad1.a) {
+                 driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
+             } else if (gamepad1.b) {
                 driveInDirection(-xl1, yl1, yr1);
-                // if (gamepad1.justPressed(com.qualcomm.robotcore.hardware.Gamepad.Button.B)) {
-                //    gamepad1.rumble(150);
-                //}
-            //} else if (gamepad1.a) {
-                //driveInDirection(-xl1/4.0 , yl1/4.0, yr1/4.0);
-                //if (gamepad1.justPressed(com.qualcomm.robotcore.hardware.Gamepad.Button.A)) {
-                //    gamepad1.rumble(400);
-                //}
-            //} else {
-                //driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
-            //}
+                  if (gamepad1.justPressed(com.qualcomm.robotcore.hardware.Gamepad.Button.B)) {
+                     gamepad1.rumble(150);
+                     mode = "Turbo";
+                 }
+             } else if (gamepad1.a) {
+                 driveInDirection(-xl1/4.0 , yl1/4.0, yr1/4.0);
+                 if (gamepad1.justPressed(com.qualcomm.robotcore.hardware.Gamepad.Button.A)) {
+                     gamepad1.rumble(400);
+                     mode = "Turtle ";
+                 }
+             } else {
+                 driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
+             }
 
-//--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
+String mode = "Normal";
+
+if (gamepad1.b && gamepad1.a) {
+    driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
+} else if (gamepad1.b) {
+    driveInDirection(-xl1, yl1, yr1);
+    mode = "Turbo";
+    if (gamepad1.justPressed(Gamepad.Button.B)) {
+        gamepad1.rumble(150);
+    }
+} else if (gamepad1.a) {
+    driveInDirection(-xl1 / 4.0, yl1 / 4.0, yr1 / 4.0);
+    mode = "Turtle";
+    if (gamepad1.justPressed(Gamepad.Button.A)) {
+        gamepad1.rumble(400);
+    }
+} else {
+    driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
+}
 
 
 //--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
@@ -258,17 +253,17 @@ public class TeleOpDrive extends LinearOpMode {
                 intakeMotor.setPower(0.0); //Stops the motor if neither trigger is held
             }*/
 
-
+                //Flywheel now
                 
-/*if (gamepad2.right_bumper > 0.1) {
+if (gamepad2.right_bumper == true) {
     intakeMotor.setPower(1);
-} else if (gamepad2.left_bumper > 0.1) {
+} else if (gamepad2.left_bumper == true) {
     intakeMotor.setPower(-1);
 } else if (gamepad2.right_stick_button) {
     intakeMotor.setPower(1);
 } else {
     intakeMotor.setPower(0.0);
-}*/
+}
 
 
 //--- Wheel smth LOGIC ----------------------------------------------------------------------------------
@@ -303,9 +298,11 @@ public class TeleOpDrive extends LinearOpMode {
             telemetry.addData("Joystick Y (Forward)", yl1);
             telemetry.addData("Joystick X (Strafe)", xl1);
             telemetry.addData("Joystick RX (Rotate)", yr1);
-            telemetry.addData("Intake",intakePower );
-            telemetry.addData("outtake", outtakePower );
+            telemetry.addData("Intake",intakeMotor.getPower());
             telemetry.addData("flyWheel",flywheelMotor.getPower());
+            telemetry.addData("Gamepad A", gamepad1.a);
+            telemetry.addData("Gamepad B", gamepad1.b);
+            telemetry.addData("Mode", mode);
             telemetry.addData("Front Left Power", frontLeft.getPower());
             telemetry.addData("flyWheel trigger",gamepad1.right_trigger);
 
