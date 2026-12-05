@@ -84,22 +84,26 @@ public class AutonomousModeRight extends LinearOpMode {
         while (opModeIsActive()) {
             double timeInSeconds = runtime.seconds();
 
-            if (timeInSeconds <= 1.6) {
+            if (timeInSeconds <= 2.0) {
                 driveForward(1.0);
                 telemetry.addData("Phase", "1 - Forward");
-            } else if (timeInSeconds <= 3.2) {
-                turnRight(1.0);
-                telemetry.addData("Phase", "2 - Turn Right");
-            } else if (timeInSeconds <= 5.2) {
+            } else if (timeInSeconds <= 3.0) {
+                turnLeft(1.0);
+               telemetry.addData("Phase", "2 - Turn Left");
+            } else if (timeInSeconds <= 3.5) {
                 driveForward(1.0);
                 telemetry.addData("Phase", "3 - Forward");
-            } else if (timeInSeconds <= 8.0) {
-                driveBackward(1.0);
+            } else if (timeInSeconds <= 4.5) {
+                turnLeft(1.0);
                 telemetry.addData("Phase", "4 - Backward");
-            } else if (timeInSeconds <= 9.6) {
+            } else if (timeInSeconds <= 5.5) {
                 turnLeft(1.0);
                 telemetry.addData("Phase", "5 - Turn Left");
-            } else if (timeInSeconds <= 12.0) {
+            }else {
+                stopDriving();
+                telemetry.addData("Phase", "12 - Done");
+            }
+ /*else if (timeInSeconds <= 12.0) {
                 driveForward(1.0);
                 telemetry.addData("Phase", "6 - Forward");
             } else if (timeInSeconds <= 12.8) {
@@ -109,8 +113,7 @@ public class AutonomousModeRight extends LinearOpMode {
             } else if (timeInSeconds <= 14.8) {
                 stopDriving(); // Stop moving while shooting
                 intakeMotor.setPower(1.0); // 
-                flywheel
-                telemetry.addData("Phase", "8 - Shoot");
+                
             } else if (timeInSeconds <= 15.6) {
                 flywheelMotor.setPower(0);
                 intakeMotor.setPower(0);
@@ -122,11 +125,7 @@ public class AutonomousModeRight extends LinearOpMode {
             } else if (timeInSeconds <= 22.0) {
                 strafeRight(1.0);
                 telemetry.addData("Phase", "11 - Strafe Right");
-            } else {
-                stopDriving();
-                telemetry.addData("Phase", "12 - Done");
-            }
-
+            } */
 
 
 
