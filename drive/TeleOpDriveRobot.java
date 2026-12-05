@@ -185,20 +185,8 @@ public class TeleOpDrive extends LinearOpMode {
 //--- TURBO AND TURTLE LOGIC --- -------------------------------------------------------------------------
 
 
-         String mode = "Normal";
-
-        if (gamepad1.b && gamepad1.a) {
-            driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
-        } else if (gamepad1.b) {
+ 
             driveInDirection(-xl1, yl1, yr1);
-            mode = "Turbo";
-        
-        } else if (gamepad1.a) {
-            driveInDirection(-xl1 / 4.0, yl1 / 4.0, yr1 / 4.0);
-            mode = "Turtle";
-        } else {
-            driveInDirection(-xl1 / 2.0, yl1 / 2.0, yr1 / 2.0);
-        }
 
 
 //--- INTAKE CONTROL LOGIC ---------------------------------------------------------------------------
@@ -244,11 +232,11 @@ public class TeleOpDrive extends LinearOpMode {
             }*/
 
             if (gamepad2.right_trigger > 0.1) {
-                flywheelMotor.setPower(0.5);
+                flywheelMotor.setPower(gamepad2.right_trigger);
             } else if (gamepad2.left_trigger > 0.1) {
-                flywheelMotor.setPower(-0.5);
+                flywheelMotor.setPower(-gamepad2.left_trigger);
             } else if (gamepad2.left_stick_button) {
-                flywheelMotor.setPower(-0.5);
+                flywheelMotor.setPower(-1);
             } else {
                 flywheelMotor.setPower(0.0);
             }
