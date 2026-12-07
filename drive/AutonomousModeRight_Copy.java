@@ -85,11 +85,16 @@ public class AutonomousModeRight extends LinearOpMode {
             double timeInSeconds = runtime.seconds();
 
             if (timeInSeconds <= 1.0) {
+                flywheelMotor.setPower(1.0);
                 driveForward(1.0); 
                 
                 telemetry.addData("Phase", "1 - Forward");
             } else if (timeInSeconds <= 1.5) {
                 strafeRight(1.0);
+                flywheelMotor.setPower(1.0);
+            }else if (timeInSeconds <= 2.5) {
+                driveBackward(1.0);
+                flywheelMotor.setPower(1.0);
             }else {
                 stopDriving();
             }

@@ -73,14 +73,14 @@ public class TeleOpDrive extends LinearOpMode {
 
 
         // Normalize so no value exceeds 1
-        /*double max = Math.max(Math.abs(fl), Math.max(Math.abs(fr),
+        double max = Math.max(Math.abs(fl), Math.max(Math.abs(fr),
                     Math.max(Math.abs(bl), Math.abs(br))));
         if (max > 1.0) {
             fl /= max;
             fr /= max;
             bl /= max;
             br /= max;
-        }*/
+        }
 
 
 
@@ -116,7 +116,7 @@ public class TeleOpDrive extends LinearOpMode {
 
 
 
-        frontLeft.setPower(fl);
+        frontLeft.setPower(fl); 
         frontRight.setPower(fr);
         backLeft.setPower(bl);
         backRight.setPower(br);
