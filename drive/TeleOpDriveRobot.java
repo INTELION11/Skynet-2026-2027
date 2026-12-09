@@ -73,14 +73,14 @@ public class TeleOpDrive extends LinearOpMode {
 
 
         // Normalize so no value exceeds 1
-        /*double max = Math.max(Math.abs(fl), Math.max(Math.abs(fr),
+        double max = Math.max(Math.abs(fl), Math.max(Math.abs(fr),
                     Math.max(Math.abs(bl), Math.abs(br))));
         if (max > 1.0) {
             fl /= max;
             fr /= max;
             bl /= max;
             br /= max;
-        }*/
+        }
 
 
 
@@ -116,10 +116,10 @@ public class TeleOpDrive extends LinearOpMode {
 
 
 
-        frontLeft.setPower(fl);
-        frontRight.setPower(fr);
-        backLeft.setPower(bl);
-        backRight.setPower(br);
+        frontLeft.setPower(fl); 
+        frontRight.setPower(fr-0.1);
+        backLeft.setPower(bl-0.1);
+        backRight.setPower(br-0.1);
        
     }
 
@@ -135,7 +135,7 @@ public class TeleOpDrive extends LinearOpMode {
 
     @Override
     public void runOpMode() { // when initialized button is pressed
-        frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
+        frontLeft = hardwareMap.get(DcMotor.class, "frontLeft"); // yo
         frontRight = hardwareMap.get(DcMotor.class, "frontRight");// connecting hardware with variables
         backLeft = hardwareMap.get(DcMotor.class, "backLeft");
         backRight = hardwareMap.get(DcMotor.class, "backRight");
@@ -224,7 +224,8 @@ public class TeleOpDrive extends LinearOpMode {
             /*if (gamepad1.right_trigger_pressed) {
                flywheelMotor.setPower(0.5); //makes the motor suck items
             } else if (gamepad1.left_trigger_pressed) {
-                flywheelMotor.setPower(0.5); //Makes the motor spit items
+                flywheelMotor.setPower(0.5); //Makes the motor spit items 
+                
             } else if (gamepad1.left_stick_button) {
                 flywheelMotor.setPower(-0.5); //Makes the motor suck items
             } else {
