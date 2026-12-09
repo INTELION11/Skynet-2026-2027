@@ -48,7 +48,7 @@ public class TeleOpDrive extends LinearOpMode {
 //--- DRIVING MOTORS + MEMORY --- -------------------------------------------------------------------------
 
 
-    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, flywheelMotor;// add flywheelMotor
+    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, intakeMotorTwoElectricBogaloo, flywheelMotor;// add flywheelMotor
 
 
 
@@ -71,15 +71,15 @@ public class TeleOpDrive extends LinearOpMode {
         double bl = y - x - rx;
         double br = y + x - rx;
 
-
+  
         // Normalize so no value exceeds 1
         double max = Math.max(Math.abs(fl), Math.max(Math.abs(fr),
                     Math.max(Math.abs(bl), Math.abs(br))));
         if (max > 1.0) {
             fl /= max;
-            fr /= max;
-            bl /= max;
-            br /= max;
+            fr /= max - (max/4);
+            bl /= max- (max/4);
+            br /= max- (max/4);
         }
 
 
@@ -117,9 +117,9 @@ public class TeleOpDrive extends LinearOpMode {
 
 
         frontLeft.setPower(fl); 
-        frontRight.setPower(fr-0.1);
-        backLeft.setPower(bl-0.1);
-        backRight.setPower(br-0.1);
+        frontRight.setPower(fr);
+        backLeft.setPower(bl);
+        backRight.setPower(br);
        
     }
 
@@ -141,6 +141,7 @@ public class TeleOpDrive extends LinearOpMode {
         backRight = hardwareMap.get(DcMotor.class, "backRight");
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         flywheelMotor = hardwareMap.get(DcMotor.class, "flywheelMotor");
+        intakeMotorTwoElectricBogaloo = hardwareMap.get(DcMotor.class, "intakeMotorTwoElectricBogaloo");
 
 
 
@@ -209,12 +210,16 @@ public class TeleOpDrive extends LinearOpMode {
 
             if (gamepad2.right_bumper == true) {
                 intakeMotor.setPower(1);
+                intakeMotorTwoElectricBogaloo.setPower(-1);
             } else if (gamepad2.left_bumper == true) {
                 intakeMotor.setPower(-1);
+                intakeMotorTwoElectricBogaloo.setPower(1);
             } else if (gamepad2.right_stick_button) {
                 intakeMotor.setPower(1);
+                intakeMotorTwoElectricBogaloo.setPower(-1);
             } else {
                 intakeMotor.setPower(0.0);
+                intakeMotorTwoElectricBogaloo.setPower(0);
             }
 //--- Wheel smth LOGIC ----------------------------------------------------------------------------------
             double wheelForward = gamepad1.right_trigger;
@@ -250,11 +255,13 @@ public class TeleOpDrive extends LinearOpMode {
             telemetry.addData("Joystick X (Strafe)", xl1);
             telemetry.addData("Joystick RX (Rotate)", yr1);
             telemetry.addData("Intake",intakePower );
+            telemetry.addData("intakeMotorTwoElectricBogaloo", intakeMotorTwoElectricBogaloo.getPower());
             telemetry.addData("outtake", outtakePower );
             telemetry.addData("flyWheel",flywheelMotor.getPower());
             telemetry.addData("Front Left Power", frontLeft.getPower());
             telemetry.addData("flyWheel trigger",gamepad1.right_trigger);
-
+            telemetry.addData("FL",flywheelMotor.getPower());
+            telemetry.addData("Front Left Power", frontLeft.getPower());
            
             telemetry.update();
         }
