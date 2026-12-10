@@ -66,10 +66,10 @@ public class TeleOpDrive extends LinearOpMode {
     public void driveInDirection(double x, double y, double rx){
 
 
-        double fl = y + x + rx;
-        double fr = y - x + rx;
-        double bl = y - x - rx;
-        double br = y + x - rx;
+        double fl = y + x + rx;// double fl = y + x + rx;
+        double fr = y - x - rx;// double fr = y - x + rx;
+        double bl = y - x + rx;//double bl = y - x - rx;
+        double br = y + x - rx;//double br = y + x - rx;
 
   
         // Normalize so no value exceeds 1
@@ -77,9 +77,9 @@ public class TeleOpDrive extends LinearOpMode {
                     Math.max(Math.abs(bl), Math.abs(br))));
         if (max > 1.0) {
             fl /= max;
-            fr /= max - (max/4);
-            bl /= max- (max/4);
-            br /= max- (max/4);
+            fr /= max;
+            bl /= max;
+            br /= max;
         }
 
 
