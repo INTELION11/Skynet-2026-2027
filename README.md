@@ -1,5 +1,10 @@
 # FTC SKYNET 2026-2027: BioBuzz
+# Names
++ Robot: Clangs vessel
++ Team : Skynet
++ Sofware :  ρΦΞ Eμι (Rho-Phi-Xi E-Mu-Iota)
 
+ 
 ## Project Description
 ___
 This is our robot code repository for the 2026-2027 FIRST Tech Challenge season, BioBuzz. It builds upon foundational mechanics established by the preceding team.
@@ -11,7 +16,7 @@ ___
 ## Useful Features
 ___
 + Omnidirectional Movement (Mecanum Vector Drive)
-+ Dynamic Driver Speed Modifiers (Turbo/Turtle Toggle States)
++ Dynamic Driver Speed Modifiers (Turtle Toggle State)
 + Modular Motor and Auxiliary Subsystem Isolation
 
 ## The Team (2026-2027 BioBuzz Season)
@@ -24,20 +29,20 @@ ___
 ### Programmers
 + Jacob Programming Leader
 + Aaron
-+ Daniel
 + James
-+ Shree
+
 
 ### Engineers
 + Elijah: Engineer Leader
 + Aiden
-+ Anna
 
 ### Fundraising/Outreach
 + Issac Covington
 
 ### Portfolio
 + Tate
++ James
++ Isacc
 
 ## Contact Information (2026-2027)
 ___
