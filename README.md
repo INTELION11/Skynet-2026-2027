@@ -2,7 +2,7 @@
 # Names
 + Robot: Clangs vessel
 + Team : Skynet
-+ Sofware :  ρΦΞ Eμι (Rho-Phi-Xi E-Mu-Iota)
++ Sofware :  ρΦΞ (Rho-Phi-Xi)
 
  
 ## Project Description
