@@ -10,13 +10,9 @@ public class AutonomousModeRight extends LinearOpMode {
 
     // Driving and Mechanism Motors
     private DcMotor frontLeft, frontRight, backLeft, backRight;
-    private DcMotor intakeMotor, flywheelMotor;
+    private DcMotor intakeMotor, flywheelMotor,intakeMotorTwoElectricBogaloo;
 
     private ElapsedTime runtime = new ElapsedTime();
-
-
-
-
 
     // Exact driving math from TeleOp
     public void driveInDirection(double x, double y, double rx) {
@@ -36,10 +32,6 @@ public class AutonomousModeRight extends LinearOpMode {
         backRight.setPower(br / max);
     }
 
-
-
-
-
     public void driveForward(double power)  { driveInDirection(0, power, 0); }
     public void driveBackward(double power) { driveInDirection(0, -power, 0); }
     public void strafeRight(double power)   { driveInDirection(power, 0, 0); }
@@ -50,36 +42,24 @@ public class AutonomousModeRight extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-       
-
-
-
-
-
         frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
         frontRight = hardwareMap.get(DcMotor.class, "frontRight");
         backLeft = hardwareMap.get(DcMotor.class, "backLeft");
         backRight = hardwareMap.get(DcMotor.class, "backRight");
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         flywheelMotor = hardwareMap.get(DcMotor.class, "flywheelMotor");
-
+        intakeMotorTwoElectricBogaloo = hardwareMap.get(DcMotor.class, "intakeMotorTwoElectricBogaloo");
        
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);
-
        
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-
-
-
         waitForStart();
         runtime.reset(); // Reset timer  when Start is pressed
-
-
 
         while (opModeIsActive()) {
             double timeInSeconds = runtime.seconds();
@@ -87,49 +67,25 @@ public class AutonomousModeRight extends LinearOpMode {
             if (timeInSeconds <= 2.0) {
                 driveForward(1.0);
                 telemetry.addData("Phase", "1 - Forward");
+                intakeMotorTwoElectricBogaloo.setPower(1);
             } else if (timeInSeconds <= 3.0) {
                 turnLeft(1.0);
                telemetry.addData("Phase", "2 - Turn Left");
             } else if (timeInSeconds <= 3.5) {
                 driveForward(1.0);
                 telemetry.addData("Phase", "3 - Forward");
+                intakeMotorTwoElectricBogaloo.setPower(1);
             } else if (timeInSeconds <= 4.5) {
                 turnLeft(1.0);
                 telemetry.addData("Phase", "4 - Backward");
             } else if (timeInSeconds <= 5.5) {
                 turnLeft(1.0);
+                intakeMotorTwoElectricBogaloo.setPower(1);
                 telemetry.addData("Phase", "5 - Turn Left");
             }else {
                 stopDriving();
-                telemetry.addData("Phase", "12 - Done");
+                telemetry.addData("Phase", "6 - Done");
             }
- /*else if (timeInSeconds <= 12.0) {
-                driveForward(1.0);
-                telemetry.addData("Phase", "6 - Forward");
-            } else if (timeInSeconds <= 12.8) {
-                turnRight(1.0);
-                flywheelMotor.setPower(1.0); // Spin flywheel
-                telemetry.addData("Phase", "7 - Turn & Spin Flywheel");
-            } else if (timeInSeconds <= 14.8) {
-                stopDriving(); // Stop moving while shooting
-                intakeMotor.setPower(1.0); // 
-                
-            } else if (timeInSeconds <= 15.6) {
-                flywheelMotor.setPower(0);
-                intakeMotor.setPower(0);
-                turnLeft(1.0);
-                telemetry.addData("Phase", "9 - Turn Left");
-            } else if (timeInSeconds <= 19.6) {
-                driveBackward(1.0);
-                telemetry.addData("Phase", "10 - Backward");
-            } else if (timeInSeconds <= 22.0) {
-                strafeRight(1.0);
-                telemetry.addData("Phase", "11 - Strafe Right");
-            } */
-
-
-
-
 
             telemetry.addData("Time", String.format("%.2f", timeInSeconds));
             telemetry.update();

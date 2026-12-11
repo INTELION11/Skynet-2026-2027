@@ -1,45 +1,36 @@
-/*
-Copyright 2024, 2026 FIRST Tech Challenge Team 21881 and Contributors
+/*Copyright 2024, 2026 FIRST Tech Challenge Team 21881 and Contributors
 BioBuzz Season (2026-2027)
-
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 associated documentation files (the "Software"), to deal in the Software without restriction,
 including without limitation the rights to use, copy, modify, merge, publish, distribute,
 sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
-
-
-The above copyright notice and this permission notice shall be included in all copies or substantial
+    The above copyright notice and this permission notice shall be included in all copies or substantial
 portions of the Software.
-
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
 NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
 NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-*/
-
-//*--- IMPORTING HARDWARE
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.*/
+//*IMPORTING HARDWARE
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode; //REMOVE THE 23!!!
+import com.qualcomm.lrobotcore.eventloop.opmode.LinearOpMode; //REMOVE THE 23!!!
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 //!SETUP
 @TeleOp(name="TeleOp Drive Test", group= "Linear OpMode")
 public class TeleOpDrive extends LinearOpMode {
 
-//*DRIVING MOTORS + MEMORY
-    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, intakeMotorTwoElectricBogaloo, flywheelMotor;// add flywheelMotor
-
+//*DRIVING MOTORS
+    DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, intakeMotorTwoElectricBogaloo, flywheelMotor;
+                        //IntakeThreeReturnOfTheJedii upgrade soon
 //*DRIVING MATH Thingy
     public void driveInDirection(double x, double y, double rx){
         double fl = y + x + rx;// double fl = y + x + rx;
-        double fr = y - x - rx;// double fr = y - x + rx;
-        double bl = y - x + rx;//double bl = y - x - rx;
+        double fr = y - x + rx;// double fr = y - x - rx;
+        double bl = y - x - rx;//double bl = y - x + rx;
         double br = y + x - rx;//double br = y + x - rx;
         // Normalize so no value exceeds 1
         double max = Math.max(Math.abs(fl), Math.max(Math.abs(fr),
@@ -82,9 +73,13 @@ public class TeleOpDrive extends LinearOpMode {
             double yl1 = Math.abs(gamepad1.left_stick_x) > 0.05 ? gamepad1.left_stick_x : 0; // Forward/Backward
             double xl1 = Math.abs(gamepad1.left_stick_y) > 0.05 ? gamepad1.left_stick_y : 0;  // Strafe Left/Right
             double yr1 = Math.abs(gamepad1.right_stick_y) > 0.05 ? gamepad1.right_stick_y : 0;
- 
+            
             driveInDirection(-xl1, yl1, yr1);
-
+            if (gamepad1.right_bumper == true) {
+                driveInDirection(-xl1/2, yl1/2, yr1/2);
+            }else {
+                driveInDirection(-xl1, yl1, yr1);
+            }
 //*INTAKE CONTROL LOGIC
             if (gamepad2.right_bumper == true) {
                 intakeMotor.setPower(1);
@@ -116,6 +111,7 @@ public class TeleOpDrive extends LinearOpMode {
             telemetry.addData("Intake/Outake",intakeMotor.getPower() );
             telemetry.addData("intakeMotorTwoElectricBogaloo", intakeMotorTwoElectricBogaloo.getPower());
             telemetry.addData("flyWheel",flywheelMotor.getPower());
+            telemetry.addData("");
             telemetry.update();
         }
     }
