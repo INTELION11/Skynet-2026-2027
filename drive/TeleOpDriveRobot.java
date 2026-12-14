@@ -16,7 +16,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.lrobotcore.eventloop.opmode.LinearOpMode; //REMOVE THE 23!!!
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode; //REMOVE THE 23!!!
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 //!SETUP
@@ -74,7 +74,6 @@ public class TeleOpDrive extends LinearOpMode {
             double xl1 = Math.abs(gamepad1.left_stick_y) > 0.05 ? gamepad1.left_stick_y : 0;  // Strafe Left/Right
             double yr1 = Math.abs(gamepad1.right_stick_y) > 0.05 ? gamepad1.right_stick_y : 0;
             
-            driveInDirection(-xl1, yl1, yr1);
             if (gamepad1.a == true) {
                 driveInDirection(-xl1/2, yl1/2, yr1/2);
             }else {
@@ -109,7 +108,6 @@ public class TeleOpDrive extends LinearOpMode {
             telemetry.addData("Intake/Outake",intakeMotor.getPower() );
             telemetry.addData("intakeMotorTwoElectricBogaloo", intakeMotorTwoElectricBogaloo.getPower());
             telemetry.addData("flyWheel",flywheelMotor.getPower());
-            telemetry.addData("");
             telemetry.update();
         }
     }

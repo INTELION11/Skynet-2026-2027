@@ -1,5 +1,7 @@
-# FTC SKYNET 2026-2027: BioBuzz
-# Names
+# FTC SKYNET 2026-2027: BioBuzz 
+# Project ρΦΞ
+___
+## Names
 + Robot: Clangs vessel
 + Team : Skynet
 + Sofware :  ρΦΞ (Rho-Phi-Xi)
