@@ -75,7 +75,7 @@ public class TeleOpDrive extends LinearOpMode {
             double yr1 = Math.abs(gamepad1.right_stick_y) > 0.05 ? gamepad1.right_stick_y : 0;
             
             driveInDirection(-xl1, yl1, yr1);
-            if (gamepad1.right_bumper == true) {
+            if (gamepad1.a == true) {
                 driveInDirection(-xl1/2, yl1/2, yr1/2);
             }else {
                 driveInDirection(-xl1, yl1, yr1);
@@ -96,16 +96,14 @@ public class TeleOpDrive extends LinearOpMode {
             }
 //*FLYWHEEL SMT LOGIC
             if (gamepad2.right_trigger > 0.1) {
-                flywheelMotor.setPower(gamepad2.right_trigger);
-            } else if (gamepad2.left_trigger > 0.1) {
-                flywheelMotor.setPower(-gamepad2.left_trigger);
-            } else if (gamepad2.left_stick_button) {
-                flywheelMotor.setPower(-1);
-            } else {
                 flywheelMotor.setPower(0.0);
+                flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            }else{
+                flywheelMotor.setPower(1);
+                
             }
-//*TELEMETRY DATA
-            telemetry.addData("Joystick Y (Forward)", yl1);
+
+//*TELEMETRY DATA            telemetry.addData("Joystick Y (Forward)", yl1);
             telemetry.addData("Joystick X (Strafe)", xl1);
             telemetry.addData("Joystick RX (Rotate)", yr1);
             telemetry.addData("Intake/Outake",intakeMotor.getPower() );
