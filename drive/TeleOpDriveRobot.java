@@ -98,7 +98,7 @@ public class TeleOpDrive extends LinearOpMode {
                 flywheelMotor.setPower(0.0);
                 flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             }else{
-                flywheelMotor.setPower(1);
+                flywheelMotor.setPower(-1);
                 
             }
 
