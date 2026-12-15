@@ -76,7 +76,7 @@ private ElapsedTime runtime = new ElapsedTime();
         waitForStart();// when button start is pressed
         runtime.reset();
 //!MAIN LOOP
-
+        boolean EasterEgg = false;
         while (opModeIsActive()) {
             double timeInSeconds = runtime.seconds();
             double yl1 = Math.abs(gamepad1.left_stick_x) > 0.05 ? gamepad1.left_stick_x : 0; // Forward/Backward
@@ -113,7 +113,10 @@ private ElapsedTime runtime = new ElapsedTime();
                 flywheelMotor.setPower(-0.72);
                 
             }
+
+//*Easster Egg 
             if (gamepad1.x == true){
+                EasterEgg = true;
                 if (timeInSeconds <= 1.0){
                     turnRight(1.0);
                 } else if (timeInSeconds <= 2.0){
@@ -140,6 +143,8 @@ private ElapsedTime runtime = new ElapsedTime();
             telemetry.addData("Intake/Outake",intakeMotor.getPower() );
             telemetry.addData("intakeMotorTwoElectricBogaloo", intakeMotorTwoElectricBogaloo.getPower());
             telemetry.addData("flyWheel",flywheelMotor.getPower());
+            telemetry.addData("Easter Egg",EasterEgg);
+            telemetry.update();
         }
     }
 }
