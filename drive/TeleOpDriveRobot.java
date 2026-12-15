@@ -119,17 +119,17 @@ private ElapsedTime runtime = new ElapsedTime();
                 } else if (timeInSeconds <= 2.0){
                     turnLeft(1.0);
                 } else if (timeInSeconds <= 2.2){
-                    turnright(1.0);
+                    turnRight(1.0);
                 } else if (timeInSeconds <= 2.4){
                     turnLeft(1.0);
                 } else if (timeInSeconds <= 2.6){
-                    turnright(1.0);
+                    turnRight(1.0);
                 } else if (timeInSeconds <= 2.8){
-                    flywheelMotor(1.0);
+                    flywheelMotor.setPower(1.0);
                 } else if (timeInSeconds <= 2.9){
-                    flywheelMotor(0.0);
+                    flywheelMotor.setPower(0.0);
                 } else if (timeInSeconds <= 3.1){
-                    flywheelMotor(-1.0);
+                    flywheelMotor.setPower(-1.0);
                 } else {
                     stopDriving();
                 }
