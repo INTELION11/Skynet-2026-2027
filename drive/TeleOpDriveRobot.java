@@ -119,8 +119,10 @@ private ElapsedTime runtime = new ElapsedTime();
                 EasterEgg = true;
                 if (timeInSeconds <= 1.0){
                     turnRight(1.0);
+                    driveForward(1);
                 } else if (timeInSeconds <= 2.0){
                     turnLeft(1.0);
+                    driveForward(1);
                 } else if (timeInSeconds <= 2.2){
                     turnRight(1.0);
                 } else if (timeInSeconds <= 2.4){
@@ -129,8 +131,12 @@ private ElapsedTime runtime = new ElapsedTime();
                     turnRight(1.0);
                 } else if (timeInSeconds <= 2.8){
                     flywheelMotor.setPower(1.0);
+                    intakeMotor.setPower(-1);
+                    intakeMotorTwoElectricBogaloo.setPower(1);
                 } else if (timeInSeconds <= 2.9){
                     flywheelMotor.setPower(0.0);
+                    intakeMotor.setPower(1);
+                    intakeMotorTwoElectricBogaloo.setPower(-1);
                 } else if (timeInSeconds <= 3.1){
                     flywheelMotor.setPower(-1.0);
                 } else {
