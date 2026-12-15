@@ -18,11 +18,12 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode; //REMOVE THE 23!!!
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 //!SETUP
 @TeleOp(name="TeleOp Drive Test", group= "Linear OpMode")
 public class TeleOpDrive extends LinearOpMode {
-
+private ElapsedTime runtime = new ElapsedTime();
 //*DRIVING MOTORS
     DcMotor frontLeft, frontRight, backLeft, backRight, intakeMotor, intakeMotorTwoElectricBogaloo, flywheelMotor;
                         //IntakeThreeReturnOfTheJedii upgrade soon
@@ -46,6 +47,13 @@ public class TeleOpDrive extends LinearOpMode {
         backLeft.setPower(bl);
         backRight.setPower(br);
     }
+    public void driveForward(double power)  { driveInDirection(0, power, 0); }
+    public void driveBackward(double power) { driveInDirection(0, -power, 0); }
+    public void strafeRight(double power)   { driveInDirection(power, 0, 0); }
+    public void strafeLeft(double power)    { driveInDirection(-power, 0, 0); }
+    public void turnRight(double power)     { driveInDirection(0, 0, power); }
+    public void turnLeft(double power)      { driveInDirection(0, 0, -power); }
+    public void stopDriving()               { driveInDirection(0, 0, 0); }
 //!INITIALIZE
     @Override
     public void runOpMode() { // when initialized button is pressed
@@ -66,16 +74,19 @@ public class TeleOpDrive extends LinearOpMode {
         backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         waitForStart();// when button start is pressed
-
+        runtime.reset();
 //!MAIN LOOP
 
         while (opModeIsActive()) {
+            double timeInSeconds = runtime.seconds();
             double yl1 = Math.abs(gamepad1.left_stick_x) > 0.05 ? gamepad1.left_stick_x : 0; // Forward/Backward
             double xl1 = Math.abs(gamepad1.left_stick_y) > 0.05 ? gamepad1.left_stick_y : 0;  // Strafe Left/Right
             double yr1 = Math.abs(gamepad1.right_stick_y) > 0.05 ? gamepad1.right_stick_y : 0;
             
             if (gamepad1.b == true) {
                 driveInDirection(-xl1/2, yl1/2, yr1/2);
+            } else if (gamepad1.a == true){
+                driveInDirection(xl1/4, yl1/4, yr1/4);
             }else {
                 driveInDirection(-xl1, yl1, yr1);
             }
@@ -102,7 +113,27 @@ public class TeleOpDrive extends LinearOpMode {
                 flywheelMotor.setPower(-0.72);
                 
             }
-
+            if (gamepad1.x == true){
+                if (timeInSeconds <= 1.0){
+                    turnRight(1.0);
+                } else if (timeInSeconds <= 2.0){
+                    turnLeft(1.0);
+                } else if (timeInSeconds <= 2.2){
+                    turnright(1.0);
+                } else if (timeInSeconds <= 2.4){
+                    turnLeft(1.0);
+                } else if (timeInSeconds <= 2.6){
+                    turnright(1.0);
+                } else if (timeInSeconds <= 2.8){
+                    flywheelMotor(1.0);
+                } else if (timeInSeconds <= 2.9){
+                    flywheelMotor(0.0);
+                } else if (timeInSeconds <= 3.1){
+                    flywheelMotor(-1.0);
+                } else {
+                    stopDriving();
+                }
+            }
 //*TELEMETRY DATA            telemetry.addData("Joystick Y (Forward)", yl1);
             telemetry.addData("Joystick X (Strafe)", xl1);
             telemetry.addData("Joystick RX (Rotate)", yr1);
