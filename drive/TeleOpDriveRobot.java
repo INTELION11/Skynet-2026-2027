@@ -74,7 +74,7 @@ public class TeleOpDrive extends LinearOpMode {
             double xl1 = Math.abs(gamepad1.left_stick_y) > 0.05 ? gamepad1.left_stick_y : 0;  // Strafe Left/Right
             double yr1 = Math.abs(gamepad1.right_stick_y) > 0.05 ? gamepad1.right_stick_y : 0;
             
-            if (gamepad1.a == true) {
+            if (gamepad1.b == true) {
                 driveInDirection(-xl1/2, yl1/2, yr1/2);
             }else {
                 driveInDirection(-xl1, yl1, yr1);
@@ -98,7 +98,8 @@ public class TeleOpDrive extends LinearOpMode {
                 flywheelMotor.setPower(0.0);
                 flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             }else{
-                flywheelMotor.setPower(-1);
+                
+                flywheelMotor.setPower(-0.72);
                 
             }
 
@@ -108,7 +109,6 @@ public class TeleOpDrive extends LinearOpMode {
             telemetry.addData("Intake/Outake",intakeMotor.getPower() );
             telemetry.addData("intakeMotorTwoElectricBogaloo", intakeMotorTwoElectricBogaloo.getPower());
             telemetry.addData("flyWheel",flywheelMotor.getPower());
-            telemetry.update();
         }
     }
 }
