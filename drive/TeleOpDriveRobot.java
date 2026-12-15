@@ -122,7 +122,7 @@ private ElapsedTime runtime = new ElapsedTime();
                     driveForward(1);
                 } else if (timeInSeconds <= 2.0){
                     turnLeft(1.0);
-                    driveForward(1);
+                    driveBackward(1);
                 } else if (timeInSeconds <= 2.2){
                     turnRight(1.0);
                 } else if (timeInSeconds <= 2.4){
